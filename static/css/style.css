@@ -158,17 +158,30 @@ td > code {
   border-radius: .2rem;
 }
 
-pre code {
-  display: block;
+/* The box styling lives on <pre>, not <code>: Hugo's Chroma syntax
+   highlighter paints its own background on <pre> via an inline style,
+   so putting overflow/radius on <code> instead left plain (non-highlighted)
+   and Chroma-highlighted blocks rounded inconsistently. */
+pre {
   background: dimgray;
   color: white;
-  white-space: pre;
+  overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  overflow-x: scroll;
   max-width: 100%;
-  min-width: 100px;
   padding: 10px;
-  border-radius: .2rem;
+  border-radius: .35rem;
+}
+
+pre code {
+  display: block;
+  white-space: pre;
+  min-width: 100px;
+}
+
+/* Clip Chroma's own inline background on <pre> to the same rounding. */
+.highlight {
+  border-radius: .35rem;
+  overflow: hidden;
 }
 
 
