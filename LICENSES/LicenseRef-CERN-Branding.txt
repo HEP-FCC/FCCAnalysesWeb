@@ -1,0 +1,7 @@
+These files are CERN and Future Circular Collider (FCC) branding assets
+(logo and favicon derived from it). They are not covered by this
+repository's open-source license (Apache-2.0) or its documentation
+license (CC-BY-4.0).
+
+Copyright CERN. All rights reserved. Use of these assets outside of
+official FCC/CERN communications requires permission from CERN.

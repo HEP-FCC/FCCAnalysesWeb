@@ -1,0 +1,9 @@
+Roobert is a commercial typeface by Displaay Type Foundry
+(https://displaay.net/typeface/roobert). It is not covered by this
+repository's open-source license (Apache-2.0) or its documentation
+license (CC-BY-4.0).
+
+These font files are included for use on the FCCAnalyses website only,
+under whatever license terms CERN/the FCC collaboration has obtained
+from Displaay Type Foundry separately. They may not be extracted,
+redistributed, or reused outside of that agreement.

@@ -1,0 +1,20 @@
+{
+    "creators": [
+	{
+	    "affiliation": "CERN",
+	    "name": "Smiesko, Juraj"
+	},
+	{
+	    "affiliation": "CERN",
+	    "name": "Eysermans, Jan"
+	}
+    ],
+    "keywords": [
+	"fcc",
+	"fccanalyses",
+	"website",
+	"hugo"
+    ],
+    "license": "Apache-2.0",
+    "upload_type": "software"
+}
