@@ -16,7 +16,7 @@ FCCSW EDM4hep events. The dataset names with the corresponding
 statistics can be found
 [here](https://fcc-physics-events.web.cern.ch/FCCee/spring2021/Delphesevents_IDEA.php)
 for the IDEA spring 2021 campaign. The `processList` is a
-dictionary of processes, each process having it's own dictionary of
+dictionary of processes, each process having its own dictionary of
 parameters. For example
 
 ```python
@@ -40,7 +40,7 @@ fccanalysis run examples/FCCee/higgs/mH-recoil/mumu/analysis_stage1.py
 ```
 
 This will create the output files in the
-`ZH_mumu_recoil/stage1` subdirectory of the output director
+`ZH_mumu_recoil/stage1` subdirectory of the output directory
 specified with parameter `outDir` in the file.
 
 You also have the possibility to bypass the samples specified in the
@@ -67,7 +67,7 @@ the `runBatch` parameter needs to be set to true. Please make
 sure you select a long enough `batchQueue` and that your
 computing group is properly set `compGroup` (as you might not
 have the right to use the default one `group_u_FCC.local_gen`
-as it request to be part of the FCC computing e-group
+as it requires being part of the FCC computing e-group
 `fcc-experiments-comp`). When running on batch, you should
 use the `chunk` parameter for each sample in your
 `processList` such that you benefit from high
@@ -79,7 +79,7 @@ The final selection runs on the pre-selection files that were produced
 in the [Pre-selection](#pre-selection) stages. In the
 configuration file `analysis_final.py` various cuts are
 defined to be run on and the final variables to be stored in both a
-`TTree` and histograms. This is why the variables needs extra
+`TTree` and histograms. This is why the variables need extra
 fields like `title`, number of bins and range for the
 histogram creation. In the example analysis it can be run like this:
 
@@ -104,7 +104,7 @@ following manner:
 fccanalysis plots examples/FCCee/higgs/mH-recoil/mumu/analysis_plots.py
 ```
 
-Resulting plots will be located the `outdir` defined in the
+Resulting plots will be located in the `outdir` defined in the
 analysis file.
 
 ## Compiling framework with CMake

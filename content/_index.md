@@ -4,7 +4,7 @@ description: "Common analysis framework for the Future Circular Collider"
 ---
 
 The FCCAnalyses framework is used for the majority of the FCC related
-analyses, non definitive list of the analyses can be found at
+analyses, a non-definitive list of the analyses can be found at
 [FCCee Physics Performance](https://hep-fcc.github.io/FCCeePhysicsStudies/)
 and
 [FCChh Physics Performance](https://hep-fcc.github.io/FCChhPhysicsPerformance/)
@@ -15,7 +15,7 @@ The framework is designed around the
 as its main event processing engine and the analysis input files contain
 physics objects in the [EDM4hep](https://edm4hep.web.cern.ch/) format.
 
-Using ROOT RDataframe provides the modern, high-level interface and
+Using ROOT RDataFrame provides the modern, high-level interface and
 very quick processing time as it natively supports multi-threading.
 
 ## Quick Instructions
