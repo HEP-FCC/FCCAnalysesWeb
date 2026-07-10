@@ -5,9 +5,9 @@ description: "Common analysis framework for the Future Circular Collider"
 
 The FCCAnalyses framework is used for the majority of the FCC related
 analyses, non definitive list of the analyses can be found at
-[FCCee Physics Performance](https://hep-fcc.github.io/FCCeePhysicsPerformance/)
+[FCCee Physics Performance](https://hep-fcc.github.io/FCCeePhysicsStudies/)
 and
-[FCChh Physics Performance](https://hep-fcc.github.io/FCCeePhysicsPerformance/)
+[FCChh Physics Performance](https://hep-fcc.github.io/FCChhPhysicsPerformance/)
 websites.
 
 The framework is designed around the
