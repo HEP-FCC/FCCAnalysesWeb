@@ -1,25 +1,25 @@
 @font-face {
   font-family: 'Roobert Regular';
-  src: url('/FCCAnalyses/font/Roobert-Regular.woff2') format('woff2'),
-       url('/FCCAnalyses/font/Roobert-Regular.woff') format('woff');
+  src: url('/font/Roobert-Regular.woff2') format('woff2'),
+       url('/font/Roobert-Regular.woff') format('woff');
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Roobert Medium';
-  src: url('/FCCAnalyses/font/Roobert-Medium.otf'),
-       url('/FCCAnalyses/font/Roobert-Medium.ttf');
+  src: url('/font/Roobert-Medium.otf'),
+       url('/font/Roobert-Medium.ttf');
 }
 
 @font-face {
   font-family: 'Roobert Light';
-  src: url('/FCCAnalyses/font/Roobert-Light.otf');
+  src: url('/font/Roobert-Light.otf');
 }
 
 @font-face {
   font-family: 'Space Mono';
-  src: url('/FCCAnalyses/font/SpaceMono-Regular.woff2') format('woff2');
+  src: url('/font/SpaceMono-Regular.woff2') format('woff2');
 }
 
 body {

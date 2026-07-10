@@ -1,0 +1,93 @@
+baseURL = "https://fccanalyses.web.cern.ch/"
+locale = "en-us"
+title = "FCCAnalyses"
+disableKinds = ["taxonomy", "term"]
+
+[outputs]
+  home = ["HTML", "SITEMAP"]
+  section = ["HTML"]
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[params]
+  description = "Common analysis framework for the Future Circular Collider"
+  author = "CERN"
+  ogImage = "/img/FCC-Circle_Main_RGB_Black.png"
+
+[[menu.main]]
+  identifier = "introduction"
+  name = "Introduction"
+  url = "/"
+  weight = 10
+
+[[menu.main]]
+  identifier = "quick-start"
+  name = "Quick Start"
+  url = "/quick-start/"
+  weight = 20
+
+[[menu.main]]
+  identifier = "tutorials"
+  name = "Tutorials"
+  url = "https://hep-fcc.github.io/fcc-tutorials/"
+  weight = 30
+
+[[menu.main]]
+  identifier = "documentation"
+  name = "Documentation"
+  url = "#"
+  weight = 40
+
+[[menu.main]]
+  identifier = "examples"
+  name = "Examples"
+  url = "/examples/"
+  parent = "documentation"
+  weight = 41
+
+[[menu.main]]
+  identifier = "man"
+  name = "Manual Pages"
+  url = "/man/"
+  parent = "documentation"
+  weight = 42
+
+[[menu.main]]
+  identifier = "reference"
+  name = "Reference"
+  url = "https://hep-fcc.github.io/FCCAnalyses/doc/latest"
+  parent = "documentation"
+  weight = 43
+
+[[menu.main]]
+  identifier = "auxiliary"
+  name = "Auxiliary"
+  url = "#"
+  weight = 50
+
+[[menu.main]]
+  identifier = "benchmarks"
+  name = "Benchmarks"
+  url = "https://hep-fcc.github.io/FCCAnalyses/dev/bench"
+  parent = "auxiliary"
+  weight = 51
+
+[[menu.main]]
+  identifier = "common-files"
+  name = "Common Files"
+  url = "/common-files/"
+  parent = "auxiliary"
+  weight = 52
+
+[[menu.main]]
+  identifier = "repository"
+  name = "Repository"
+  url = "https://github.com/HEP-FCC/FCCAnalyses"
+  weight = 60
+
+[[menu.main]]
+  identifier = "forum"
+  name = "Forum"
+  url = "https://fccsw-forum.web.cern.ch/c/fccanalysis/9"
+  weight = 70

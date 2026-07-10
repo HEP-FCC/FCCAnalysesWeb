@@ -1,0 +1,25 @@
+stages:
+  - build
+  - deploy
+
+build:
+  stage: build
+  image: registry.gitlab.com/pages/hugo/hugo_extended:latest
+  script:
+    - hugo
+  artifacts:
+    paths:
+      - public
+    expire_in: 1 hour
+
+deploy:
+  stage: deploy
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  dependencies:
+    - build
+  image: gitlab-registry.cern.ch/ci-tools/ci-web-deployer:latest
+  variables:
+    EOS_PATH: "/eos/project/f/fccanalyses/www"
+  script:
+    - deploy-eos

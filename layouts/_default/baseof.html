@@ -1,0 +1,31 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimal-ui">
+    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+    <meta name="description" content="{{ .Site.Params.description }}">
+    <meta name="author" content="{{ .Site.Params.author }}">
+
+    <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+
+    <meta property="og:site_name"   content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}" />
+    <meta property="og:title"       content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}" />
+    <meta property="og:description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ $.Site.Params.description }}{{ end }}" />
+    <meta property="og:image"       content="{{ .Site.Params.ogImage | absURL }}" />
+    <meta property="og:url"         content="{{ .Permalink }}" />
+    <meta property="og:type"        content="website" />
+    <meta property="og:locale"      content="en_US" />
+
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+
+  <body>
+    {{ partial "header.html" . }}
+
+    {{ block "main" . }}{{ end }}
+
+    {{ partial "footer.html" . }}
+  </body>
+</html>

@@ -1,0 +1,32 @@
+{{ $current := .RelPermalink }}
+<header>
+  <div class="brand">
+    <img alt="FCC Logo" src="/img/FCC-Circle_Main_RGB_Black.png">
+    <a href="/">{{ .Site.Title }}</a>
+    <p><em>{{ .Site.Params.description }}</em></p>
+  </div>
+  <ul class="navbar">
+    {{ range .Site.Menus.main }}
+      {{ if .Children }}
+        {{ $activeParent := false }}
+        {{ range .Children }}
+          {{ if eq .URL $current }}{{ $activeParent = true }}{{ end }}
+        {{ end }}
+        <li class="dropdown">
+          <a href="#" class="dropbtn{{ if $activeParent }} active{{ end }}">{{ .Name }} &#x25be;</a>
+          <div class="dropdown-content">
+            {{ range .Children }}
+              <a{{ if eq .URL $current }} class="active"{{ end }} href="{{ .URL }}">{{ .Name }}</a>
+            {{ end }}
+          </div>
+        </li>
+      {{ else }}
+        <li><a{{ if eq .URL $current }} class="active"{{ end }} href="{{ .URL }}">{{ .Name }}</a></li>
+      {{ end }}
+    {{ end }}
+  </ul>
+
+  {{ if not .IsHome }}
+  <p>&#x2190; <a class="back" href="/">back</a></p>
+  {{ end }}
+</header>
