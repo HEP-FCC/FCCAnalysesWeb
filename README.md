@@ -44,6 +44,25 @@ The site is deployed to CERN's EOS storage via a `gitlab.cern.ch` mirror of
 this repository, using [`ci-web-deployer`](https://gitlab.cern.ch/ci-tools/ci-web-deployer)
 in `.gitlab-ci.yml`.
 
+### Project space
+
+Deployment targets the `fccanalyses` CERNBox/EOS project space
+(`/eos/project/f/fccanalyses`, 1 TB quota), under its pre-created `www/`
+folder — matching the `EOS_PATH` set in `.gitlab-ci.yml`. The space also has
+a `public/` folder, visible to all CERN-authenticated users, for anything
+that shouldn't go through the website build.
+
+Access to the space is controlled by three e-groups, managed via the
+[CERN Groups Portal](https://groups-portal.web.cern.ch/):
+
+- `cernbox-project-fccanalyses-admins` — full control, including sharing
+  and managing the other groups.
+- `cernbox-project-fccanalyses-writers` — read, write and delete access.
+- `cernbox-project-fccanalyses-readers` — read-only access.
+
+Group membership (not the EOS ACLs directly) is how day-to-day access is
+granted or revoked.
+
 ## License
 
 This repository is licensed file-by-file, following [REUSE](https://reuse.software)
