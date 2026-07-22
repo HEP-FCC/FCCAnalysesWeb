@@ -123,6 +123,14 @@ ul.navbar {
   color: #ff7a48;
 }
 
+a.external::after {
+  content: "\2197";
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 0.8em;
+  opacity: 0.6;
+}
+
 header a.back {
   color: #0593a2;
   text-decoration: none;

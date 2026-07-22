@@ -18,12 +18,14 @@
           <a href="#" class="dropbtn{{ if $activeParent }} active{{ end }}">{{ .Name }} &#x25be;</a>
           <div class="dropdown-content">
             {{ range .Children }}
-              <a{{ if eq .URL $current }} class="active"{{ end }} href="{{ .URL }}">{{ .Name }}</a>
+              {{ $external := strings.HasPrefix .URL "http" }}
+              <a{{ if eq .URL $current }} class="active"{{ else if $external }} class="external"{{ end }} href="{{ .URL }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
             {{ end }}
           </div>
         </li>
       {{ else }}
-        <li><a{{ if eq .URL $current }} class="active"{{ end }} href="{{ .URL }}">{{ .Name }}</a></li>
+        {{ $external := strings.HasPrefix .URL "http" }}
+        <li><a{{ if eq .URL $current }} class="active"{{ else if $external }} class="external"{{ end }} href="{{ .URL }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a></li>
       {{ end }}
     {{ end }}
   </ul>
