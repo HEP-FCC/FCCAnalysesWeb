@@ -86,10 +86,10 @@ granted or revoked.
 The `fccanalyses` deploy account (see [Deployment](#deployment)) is a
 member of `writers`. Group membership alone was initially not enough for
 `ci-web-deployer`'s `xrdcp` writes to succeed (deploy jobs failed with EOS
-error 3010, "Operation not permitted", on the `www/` directory); the
-`www/` folder itself has since also been shared directly with the
-`writers` group via CERNBox sharing. Whether that combination is actually
-what's needed, versus some other factor, has not been confirmed yet.
+error 3010, "Operation not permitted", on the `www/` directory); sharing
+the `www/` folder itself directly with the `writers` group, via CERNBox
+sharing on top of the group membership, fixed it — confirmed by a
+successful deploy.
 
 ## License
 
