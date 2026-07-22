@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: CERN
+# SPDX-License-Identifier: Apache-2.0
+
+ErrorDocument 404 /404.html
