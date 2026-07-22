@@ -42,18 +42,30 @@ repository itself; this site links out to it where relevant.
 
 The site is deployed to CERN's EOS storage via a `gitlab.cern.ch` mirror of
 this repository, using [`ci-web-deployer`](https://gitlab.cern.ch/ci-tools/ci-web-deployer)
-in `.gitlab-ci.yml`.
+in `.gitlab-ci.yml`. It targets the `fccanalyses` CERNBox/EOS project space
+(see below) and authenticates as the `fccanalyses` service account — a
+dedicated account with no privileges beyond write access to that space,
+rather than a personal one. Besides `EOS_PATH` (set directly in
+`.gitlab-ci.yml`), the pipeline needs these set as CI/CD variables on the
+`gitlab.cern.ch` project (Settings → CI/CD → Variables):
 
-### Project space
+- `EOS_ACCOUNT_USERNAME` — `fccanalyses`
+- `EOS_ACCOUNT_PASSWORD` — its password (masked and protected)
+- `EOS_MGM_URL` — `root://eosproject.cern.ch`, the EOS instance for
+  project spaces (`/eos/project/...`), as opposed to `ci-web-deployer`'s
+  default of `eosuser.cern.ch`, which is for personal EOS spaces
 
-Deployment targets the `fccanalyses` CERNBox/EOS project space
-(`/eos/project/f/fccanalyses`, 1 TB quota), under its pre-created `www/`
-folder — matching the `EOS_PATH` set in `.gitlab-ci.yml`. The space also has
-a `public/` folder, visible to all CERN-authenticated users, for anything
-that shouldn't go through the website build.
+## Project space
 
-Access to the space is controlled by three e-groups, managed via the
-[CERN Groups Portal](https://groups-portal.web.cern.ch/):
+The site is served from the `fccanalyses` CERNBox/EOS project space
+(`/eos/project/f/fccanalyses`, 1 TB quota), out of its pre-created `www/`
+folder — matching the `EOS_PATH` used above. The space also has a `public/`
+folder, visible to all CERN-authenticated users, for anything that
+shouldn't go through the website build.
+
+Access to the space — including the `fccanalyses` deployment account, which
+is a member of the writers group — is controlled by three e-groups, managed
+via the [CERN Groups Portal](https://groups-portal.web.cern.ch/):
 
 - `cernbox-project-fccanalyses-admins` — full control, including sharing
   and managing the other groups.
