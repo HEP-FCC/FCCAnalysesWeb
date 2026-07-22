@@ -145,6 +145,20 @@ article a {
   text-decoration: none;
 }
 
+article h2 .permalink,
+article h3 .permalink,
+article h4 .permalink {
+  opacity: 0;
+  margin-left: 8px;
+  font-size: 0.7em;
+}
+
+article h2:hover .permalink,
+article h3:hover .permalink,
+article h4:hover .permalink {
+  opacity: 1;
+}
+
 article code {
   font-family: 'Space Mono', monospace;
   font-size: inherit;
