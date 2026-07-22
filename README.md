@@ -39,40 +39,15 @@ Some content — the Doxygen code reference, benchmarks, and the generated
 be built and published from the [FCCAnalyses](https://github.com/HEP-FCC/FCCAnalyses)
 repository itself; this site links out to it where relevant.
 
-## Deployment
-
-The site is deployed to CERN's EOS storage via a `gitlab.cern.ch` mirror of
-this repository, using [`ci-web-deployer`](https://gitlab.cern.ch/ci-tools/ci-web-deployer)
-in `.gitlab-ci.yml`. It targets the `fccanalyses` CERNBox/EOS project space
-(see below) and authenticates as the `fccanalyses` service account — a
-dedicated account, rather than a personal one. Besides `EOS_PATH` (set
-directly in `.gitlab-ci.yml`), the pipeline needs these set as CI/CD
-variables on the `gitlab.cern.ch` project (Settings → CI/CD → Variables):
-
-- `EOS_ACCOUNT_USERNAME` — `fccanalyses`
-- `EOS_ACCOUNT_PASSWORD` — its password (masked and protected)
-- `EOS_MGM_URL` — `root://eosproject.cern.ch`, the EOS instance for
-  project spaces (`/eos/project/...`), as opposed to `ci-web-deployer`'s
-  default of `eosuser.cern.ch`, which is for personal EOS spaces
-
-Writing files into `www/` on its own does not make them reachable — CERN's
-[WebEOS](https://webeos.docs.cern.ch/) hosting requires a separate,
-one-time site registration via the Web Services Portal, mapping a chosen
-site name to the EOS path containing the `index` file. This site is
-registered as `fccanalyses`, giving the `https://fccanalyses.web.cern.ch`
-URL above. By default a newly registered site requires CERN SSO login; it
-has to be switched to public access in the site's settings for the world
-to reach it without authenticating.
-
 ## Project space
 
 The site is served from the `fccanalyses` CERNBox/EOS project space
 (`/eos/project/f/fccanalyses`, 1 TB quota), out of its pre-created `www/`
-folder — matching the `EOS_PATH` used above. The space also has a `public/`
-folder, visible to all CERN-authenticated users, for anything that
-shouldn't go through the website build.
+folder. The space also has a `public/` folder, visible to all
+CERN-authenticated users, for anything that shouldn't go through the
+website build.
 
-Access to the space is controlled by three e-groups, managed via the
+Access is controlled by three e-groups, managed via the
 [CERN Groups Portal](https://groups-portal.web.cern.ch/):
 
 - `cernbox-project-fccanalyses-admins` — full control, including sharing
@@ -80,16 +55,37 @@ Access to the space is controlled by three e-groups, managed via the
 - `cernbox-project-fccanalyses-writers` — read, write and delete access.
 - `cernbox-project-fccanalyses-readers` — read-only access.
 
-Group membership (not the EOS ACLs directly) is how day-to-day access is
-granted or revoked.
+Group membership is the normal way to grant or revoke access.
 
-The `fccanalyses` deploy account (see [Deployment](#deployment)) is a
-member of `writers`. Group membership alone was initially not enough for
-`ci-web-deployer`'s `xrdcp` writes to succeed (deploy jobs failed with EOS
-error 3010, "Operation not permitted", on the `www/` directory); sharing
-the `www/` folder itself directly with the `writers` group, via CERNBox
-sharing on top of the group membership, fixed it — confirmed by a
-successful deploy.
+## Deployment
+
+The site is deployed to CERN's EOS storage via a `gitlab.cern.ch` mirror of
+this repository, using [`ci-web-deployer`](https://gitlab.cern.ch/ci-tools/ci-web-deployer)
+in `.gitlab-ci.yml`, which authenticates as the `fccanalyses` service
+account — a dedicated account, rather than a personal one. Besides
+`EOS_PATH` (`/eos/project/f/fccanalyses/www`, set directly in
+`.gitlab-ci.yml`), the pipeline needs these set as CI/CD variables on the
+`gitlab.cern.ch` project (Settings → CI/CD → Variables):
+
+- `EOS_ACCOUNT_USERNAME` — `fccanalyses`
+- `EOS_ACCOUNT_PASSWORD` — its password (masked and protected)
+- `EOS_MGM_URL` — `root://eosproject.cern.ch`, the EOS instance for
+  project spaces (`/eos/project/...`), as opposed to `ci-web-deployer`'s
+  default of `eosuser.cern.ch`, which is for personal EOS spaces
+
+For `ci-web-deployer`'s writes to succeed, the `fccanalyses` account
+needs both membership in the `writers` group above and a direct CERNBox
+share of the `www/` folder with `writers` — group membership alone is
+not sufficient.
+
+Writing files into `www/` on its own does not make them reachable, either
+— CERN's [WebEOS](https://webeos.docs.cern.ch/) hosting requires a
+separate, one-time site registration via the Web Services Portal, mapping
+a chosen site name to the EOS path containing the `index` file. This site
+is registered as `fccanalyses`, giving the `https://fccanalyses.web.cern.ch`
+URL above. New sites default to requiring CERN SSO login; this one was
+switched to public access in the site's settings so it's reachable
+without authenticating.
 
 ## License
 
