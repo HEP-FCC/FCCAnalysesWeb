@@ -16,6 +16,8 @@ description: "Manual pages for the FCCAnalyses Framework"
 - [fccanalysis final](https://hep-fcc.github.io/FCCAnalyses/man/latest/fccanalysis-final.html)
 - [fccanalysis plots](https://hep-fcc.github.io/FCCAnalyses/man/latest/fccanalysis-plots.html)
 - [fccanalysis combine](https://hep-fcc.github.io/FCCAnalyses/man/latest/fccanalysis-combine.html)
+- [fccanalysis fit](https://hep-fcc.github.io/FCCAnalyses/man/latest/fccanalysis-fit.html)
+- [fccanalysis extract](https://hep-fcc.github.io/FCCAnalyses/man/latest/fccanalysis-extract.html)
 
 ### Other
 
@@ -39,7 +41,7 @@ description: "Manual pages for the FCCAnalyses Framework"
 
 ### Other
 
-- [Analysis script](https://hep-fcc.github.io/FCCAnalyses/man/pre-edm4hep1/fccanalysis-script.html)
-- [Final script](https://hep-fcc.github.io/FCCAnalyses/man/pre-edm4hep1/fccanalysis-final-script.html)
-- [Plots script](https://hep-fcc.github.io/FCCAnalyses/man/pre-edm4hep1/fccanalysis-plots-script.html)
-- [Combine script](https://hep-fcc.github.io/FCCAnalyses/man/pre-edm4hep1/fccanalysis-combine-script.html)
+- [Analysis script](https://hep-fcc.github.io/FCCAnalyses/man/latest/fccanalysis-script.html)
+- [Final script](https://hep-fcc.github.io/FCCAnalyses/man/latest/fccanalysis-final-script.html)
+- [Plots script](https://hep-fcc.github.io/FCCAnalyses/man/latest/fccanalysis-plots-script.html)
+- [Combine script](https://hep-fcc.github.io/FCCAnalyses/man/latest/fccanalysis-combine-script.html)
