@@ -52,7 +52,7 @@ disableKinds = ["taxonomy", "term"]
 [[menu.main]]
   identifier = "man"
   name = "Manual Pages"
-  url = "/man/"
+  url = "https://hep-fcc.github.io/FCCAnalyses/man/latest/"
   parent = "documentation"
   weight = 42
 
